@@ -234,15 +234,15 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: "Garage Productions",
-    slug: "garage-productions",
+    name: "Film Production House Website",
+    slug: "film-production-house-website",
     categories: [
       "web",
       "client"
     ],
     image: {
-      src: "/project-shots/garage-productions.webp",
-      alt: "Garage Productions website: the 3D 'Our Work' film carousel"
+      src: "/project-shots/film-production-house-website.webp",
+      alt: "Film production house website: the live project cost estimator"
     },
     build: [
       "Showreel hero + client marquee",
@@ -252,16 +252,13 @@ export const projects: Project[] = [
       "Lead magnets: brief kit, video review, cost estimator",
       "Brief form + 'Let's talk'"
     ],
-    links: {
-      demo: "https://www.garageproductions.in"
-    },
     seo: {
       title: "Film Studio Website (Next.js, GSAP) | Shreyash Tripathi",
-      description: "Garage Productions' website, designed and built end to end by Shreyash Tripathi with Next.js, GSAP and Lenis: a 3D film carousel and a live cost estimator."
+      description: "A Delhi NCR film studio's website, built end to end by Shreyash Tripathi with Next.js, GSAP and Lenis: a 3D film carousel and a live cost estimator."
     },
     caseStudy: {
       overview: [
-        "Garage Productions is a film and ad production house in Delhi NCR that has made work for brands such as Sony, Unilever, Jio, BlackBerry and Virgin Atlantic. Its website has two jobs: feel like a film studio, and turn visitors into briefs.",
+        "A film and ad production house in Delhi NCR that makes ad films, corporate videos and photography for national and global brands. Its website has two jobs: feel like a film studio, and turn visitors into briefs.",
         "Shreyash Tripathi designed and built it end to end: the art direction, typography and motion, the page structure, and the Next.js code, SEO and forms. It's the website he's proudest of so far."
       ],
       howItWorks: [
@@ -309,7 +306,7 @@ export const projects: Project[] = [
         }
       ],
       results: [
-        "Live at garageproductions.in.",
+        "Live in production as the studio's main website.",
         "Lighthouse SEO score of 100 on the home page.",
         "37 URLs in the sitemap: 6 service pages, a blog, FAQ, careers and legal pages.",
         "Three lead-capture flows plus a full brief form on one page."
