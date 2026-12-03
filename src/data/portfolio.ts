@@ -426,6 +426,114 @@ export const projects: Project[] = [
     accent: "yellow"
   },
   {
+    name: "School Management SaaS",
+    slug: "school-management-saas",
+    categories: [
+      "web",
+      "mobile",
+      "client"
+    ],
+    image: {
+      src: "/project-shots/school-management-saas.webp",
+      alt: "School management SaaS: the Principal's overview dashboard with school calendar"
+    },
+    team: {
+      part: "frontend",
+      role: "Frontend and UI/UX: redesigned the public site, sign-in and every role and department dashboard, and added server-side department summaries on a team-built school SaaS."
+    },
+    build: [
+      "Design system from the landing page",
+      "42 public pages rebuilt by purpose",
+      "Sign-in + step-by-step school setup",
+      "24 role dashboards, light and dark",
+      "Department desks with server-side counts",
+      "Automated checks on every route"
+    ],
+    seo: {
+      title: "School SaaS Redesign (Next.js) | Shreyash Tripathi",
+      description: "How Shreyash Tripathi redesigned a multi-tenant school SaaS: 42 public pages, 24 role dashboards, department desks and 1,903 automated checks."
+    },
+    caseStudy: {
+      overview: [
+        "A multi-tenant school management platform: one product that runs admissions, attendance, timetables, exams, fees, payroll, transport, library, medical, hostel and communication for a whole school group, with a separate workspace for each of 24 roles, from owner and principal to teacher, parent and student.",
+        "Shreyash Tripathi led the UI redesign on the team: he turned the landing page's look into a shared design system, rebuilt the public site and sign-in flow, reorganised every role's home screen, gave each department its own working layout, and added real summary numbers calculated on the server. Earlier he also designed a React Native mobile prototype with 18 role workspaces."
+      ],
+      howItWorks: [
+        {
+          title: "One design system",
+          text: "The landing page's rules (type, spacing, colours, surfaces) were written down as a design-system document and turned into shared building blocks: one set for the public site and one for the app, including loading, empty, error and success states."
+        },
+        {
+          title: "Public site, page by page",
+          text: "About 42 pages rebuilt with layouts that fit their purpose: product pages with real dashboard screenshots and a filterable feature list, role pages with a numbered workflow, guides in a reading layout with a sticky contents list, comparisons as real tables, trust and legal pages in a documentation layout, pricing with a rollout planner, a timeline for how it works, a searchable FAQ, and new 404 and error pages."
+        },
+        {
+          title: "Sign-in and school setup",
+          text: "A two-column sign-in and sign-up, registration turned into a step-by-step setup assistant, and a cleaner workspace picker for people who hold more than one role."
+        },
+        {
+          title: "Role dashboards",
+          text: "Owner, director, principal, teacher, staff and family home screens reorganised for a clear hierarchy, with shared summary strips, sections and grouped lists, in light and dark mode on desktop and phone."
+        },
+        {
+          title: "Department desks",
+          text: "Each department opens on its real job: Library is a circulation desk, Admissions a stage pipeline, Medical today's visit log, Counsellor a caseload with safeguarding first, and Finance highlights overdue fees."
+        },
+        {
+          title: "Real numbers from the server",
+          text: "Library, Finance, Admissions, Transport, HR, Exams and Front office open with their own counts (copies on loan, collected this month, open enquiries, trips today), calculated on the server and limited to the user's school and permitted campuses."
+        },
+        {
+          title: "Mobile prototype",
+          text: "A React Native and Expo prototype with a welcome flow and 18 role workspaces (parent, student, teaching, finance, transport and more), a floating dock and glass-style surfaces with a reduced-transparency fallback, checked at 320, 390 and 1440 px."
+        }
+      ],
+      challenges: [
+        {
+          problem: "A redesign across 252 pages and 24 roles can quietly break screens nobody looks at.",
+          solution: "Automated browser checks walk every public route and every sidebar page for every role, at desktop and phone size, in light and dark mode, and fail on overflow, errors or broken states."
+        },
+        {
+          problem: "Reviewing the pages turned up real bugs: guides said \"Field guide 0 of 5\", a comparison page linked to itself, the Teacher home said \"2 classes — Not assigned\", and the Family summary broke on phones.",
+          solution: "Each was fixed at the source (data, links or layout) and covered by the checks, so it cannot come back unnoticed."
+        },
+        {
+          problem: "Department summaries must never show another school's or campus's data.",
+          solution: "Every count is computed on the server and filtered to the signed-in user's school and permitted campuses, then matched against seeded test records. Metrics the data could not support were swapped for honest alternatives."
+        },
+        {
+          problem: "Years of styles had piled up, so the CSS was heavier than the UI needed.",
+          solution: "A scanner found rules whose classes appear nowhere in the code; 235 dead rules (about 21 KB) were removed from 21 stylesheets, and the scanner was added for future cleanups."
+        }
+      ],
+      results: [
+        "252 pages build and the type check passes.",
+        "Public site: 1,903 of 1,903 automated checks passed (every route, desktop and phone).",
+        "24 of 24 role dashboards clean in light mode and 24 of 24 in dark mode.",
+        "Sign-in: 46 of 46 checks; teacher views and role previews: 709 of 709.",
+        "235 unused CSS rules (about 21 KB) removed."
+      ]
+    },
+    tagline: "Multi-Tenant School SaaS: Site, Sign-In and 24 Role Dashboards Redesigned",
+    description: "A school management platform for admissions, attendance, exams, fees, transport and more. I redesigned its public site, sign-in and all 24 role dashboards, and gave each department a working desk with real server-side numbers.",
+    tech: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Supabase",
+      "Clerk",
+      "Tailwind CSS",
+      "Radix UI",
+      "React Native"
+    ],
+    highlights: [
+      "42 public pages and 24 role dashboards redesigned on one design system",
+      "Department desks with server-side counts scoped to school and campus",
+      "1,903 / 1,903 public checks; 24 / 24 roles clean in light and dark"
+    ],
+    accent: "green"
+  },
+  {
     name: "PurrCase",
     slug: "purrcase",
     categories: ["web"],
