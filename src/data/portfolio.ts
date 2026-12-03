@@ -242,7 +242,7 @@ export const projects: Project[] = [
     ],
     image: {
       src: "/project-shots/film-production-house-website.webp",
-      alt: "Film production house website: the live project cost estimator"
+      alt: "Film production house website: the hero section, with the studio name blurred"
     },
     build: [
       "Showreel hero + client marquee",
