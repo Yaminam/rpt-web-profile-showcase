@@ -33,7 +33,17 @@ const Navbar = () => {
   useEffect(() => {
     measure();
     window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    // Web fonts load after first paint and change the link widths, so measure again when they
+    // arrive and whenever the link row changes size; otherwise the pill sits off-centre.
+    document.fonts?.ready.then(measure);
+    document.fonts?.addEventListener?.("loadingdone", measure);
+    const ro = typeof ResizeObserver !== "undefined" && listRef.current ? new ResizeObserver(measure) : null;
+    if (ro && listRef.current) ro.observe(listRef.current);
+    return () => {
+      window.removeEventListener("resize", measure);
+      document.fonts?.removeEventListener?.("loadingdone", measure);
+      ro?.disconnect();
+    };
   }, [measure]);
 
   useEffect(() => {
