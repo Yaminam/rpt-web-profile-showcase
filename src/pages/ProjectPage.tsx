@@ -30,7 +30,14 @@ const ProjectPage = () => {
   if (!project) return <NotFound />;
 
   const accent = accentText[project.accent];
-  const others = caseStudies.filter((p) => p.slug !== project.slug);
+  // Three related case studies: most shared categories first, then the original order.
+  const shared = (p: Project) => (p.categories ?? []).filter((c) => project.categories?.includes(c)).length;
+  const others = caseStudies
+    .filter((p) => p.slug !== project.slug)
+    .map((p, i) => ({ p, i, score: shared(p) }))
+    .sort((a, b) => b.score - a.score || a.i - b.i)
+    .slice(0, 3)
+    .map((x) => x.p);
 
   return (
     <div className="relative min-h-screen text-foreground">
@@ -309,12 +316,30 @@ const ProjectPage = () => {
 
           {others.length > 0 && (
             <section>
-              <h2 className="mb-4 font-display text-xl font-bold">More projects</h2>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="mb-4 flex items-baseline justify-between gap-4">
+                <h2 className="font-display text-xl font-bold">More projects</h2>
+                <a href="/projects" className="inline-flex items-center gap-1 font-mono text-xs text-neon-cyan hover:underline">
+                  all_{caseStudies.length}_projects <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-3">
                 {others.map((p) => (
-                  <a key={p.slug} href={`/projects/${p.slug}`} className="cyber-card group block p-5">
-                    <span className="font-display font-bold group-hover:text-neon-cyan">{p.name}</span>
-                    <span className={`mt-1 block font-mono text-xs ${accentText[p.accent]}`}>{p.tagline}</span>
+                  <a key={p.slug} href={`/projects/${p.slug}`} className="cyber-card group block overflow-hidden">
+                    {p.image && (
+                      <img
+                        src={p.image.src}
+                        alt={p.image.alt}
+                        width={960}
+                        height={600}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[16/10] w-full border-b border-border/60 object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    )}
+                    <span className="block p-3">
+                      <span className="block font-display text-sm font-bold leading-snug group-hover:text-neon-cyan">{p.name}</span>
+                      <span className={`mt-1 line-clamp-2 block font-mono text-[11px] ${accentText[p.accent]}`}>{p.tagline}</span>
+                    </span>
                   </a>
                 ))}
               </div>
