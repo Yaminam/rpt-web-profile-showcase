@@ -79,9 +79,13 @@ const Navbar = () => {
       >
         {/* Logo */}
         <a href="/" className="group flex shrink-0 items-center gap-2 whitespace-nowrap font-mono font-bold">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-neon-cyan/40 bg-neon-cyan/10 text-sm text-neon-cyan transition-all duration-300 group-hover:rotate-6 group-hover:shadow-neon-cyan">
-            &gt;_
-          </span>
+          <img
+            src="/logo-mark-96.webp"
+            width={36}
+            height={36}
+            alt=""
+            className="h-9 w-9 rounded-[10px] transition-all duration-300 group-hover:rotate-6 group-hover:drop-shadow-[0_0_10px_rgba(0,240,255,0.6)]"
+          />
           <span className="text-foreground">
             Shreyash <span className="text-neon-cyan">Tripathi</span>
           </span>

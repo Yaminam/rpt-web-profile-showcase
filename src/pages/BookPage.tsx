@@ -30,7 +30,7 @@ const BookPage = () => {
 
       <header className="container mx-auto flex items-center justify-between py-6">
         <a href="/" className="group flex items-center gap-2 font-mono font-bold">
-          <span className="text-neon-cyan">&gt;_</span>
+          <img src="/logo-mark-96.webp" width={28} height={28} alt="" className="h-7 w-7 rounded-lg" />
           <span>
             Shreyash <span className="text-neon-cyan">Tripathi</span>
           </span>

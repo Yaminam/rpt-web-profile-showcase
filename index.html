@@ -22,11 +22,12 @@
     <meta name="theme-color" content="#05060a" />
     <link rel="canonical" href="https://shreyashtripathi.in/" />
 
-    <!-- Icons: ICO for legacy/crawlers (Google, Bing ask for /favicon.ico), SVG for modern browsers,
-         48px-multiple PNG for Google search results, 180px PNG for iOS home screens -->
+    <!-- Icons (neon glass "S" logo): ICO for legacy/crawlers (Google, Bing ask for /favicon.ico),
+         PNGs for browsers and Google search results (48px multiples), 180px PNG for iOS home screens -->
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
@@ -163,6 +164,12 @@
   </head>
 
   <body>
+    <!-- First-visit intro: the logo pops in and fades out by itself (CSS only, see index.css #boot-loader).
+         site.js adds html.booted on later page loads in the same session so it does not replay. -->
+    <div id="boot-loader" aria-hidden="true">
+      <span class="boot-ring"></span>
+      <img src="/logo-loader.webp" width="120" height="120" alt="" />
+    </div>
     <div id="root"></div>
 
 

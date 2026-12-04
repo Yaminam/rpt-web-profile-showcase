@@ -1,6 +1,15 @@
 // Loaded async from index.html. Kept out of inline <script> so the CSP (vercel.json)
 // can forbid inline script entirely.
 
+// Logo intro (index.html #boot-loader) plays once per browser session: on later page loads this
+// script is cached and usually runs before first paint, so the intro is hidden straight away.
+(function () {
+  try {
+    if (sessionStorage.getItem("st-booted")) document.documentElement.classList.add("booted");
+    else sessionStorage.setItem("st-booted", "1");
+  } catch (e) {}
+})();
+
 // Web fonts: the stylesheet is already preloaded in <head>; apply it without blocking first paint.
 (function () {
   var link = document.createElement("link");

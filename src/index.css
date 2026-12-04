@@ -520,3 +520,41 @@
 body.menu-open [data-sonner-toaster] {
   display: none;
 }
+
+/* ---------- first-visit logo intro (markup in index.html) ---------- */
+#boot-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #05060a;
+  pointer-events: none;
+  animation: boot-out 0.45s ease 0.85s forwards;
+}
+#boot-loader img {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 28px;
+  animation: boot-pop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.25) both, boot-glow 1.4s ease-in-out infinite alternate;
+}
+#boot-loader .boot-ring {
+  position: absolute;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: #00f0ff;
+  border-right-color: #a855f7;
+  animation: boot-spin 0.9s linear infinite, boot-pop 0.7s ease both;
+}
+html.booted #boot-loader { display: none; }
+@keyframes boot-pop { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes boot-glow { from { filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.35)); } to { filter: drop-shadow(0 0 26px rgba(168, 85, 247, 0.6)); } }
+@keyframes boot-spin { to { transform: rotate(360deg); } }
+@keyframes boot-out { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  #boot-loader { display: none; }
+}
