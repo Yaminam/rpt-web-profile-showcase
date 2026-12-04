@@ -534,6 +534,100 @@ export const projects: Project[] = [
     accent: "green"
   },
   {
+    name: "Real-Time AI Call Assistant",
+    slug: "ai-call-assistant",
+    categories: [
+      "backend",
+      "client"
+    ],
+    image: {
+      src: "/project-shots/ai-call-assistant.webp",
+      alt: "AI call assistant for Windows: answer settings with five AI providers in a fallback chain"
+    },
+    build: [
+      "Mic + system audio capture (WASAPI)",
+      "Live transcription, local Whisper fallback",
+      "Context: pitch, notes, reference docs",
+      "Answer gateway: 5 AI providers in order",
+      "Floating overlay + main desk UI",
+      "Local SQLite history + follow-up drafts"
+    ],
+    seo: {
+      title: "Real-Time AI Call Assistant (Python) | Shreyash Tripathi",
+      description: "How Shreyash Tripathi built a Windows AI call assistant: live transcription with a Whisper fallback, 5 AI providers with failover and a floating overlay."
+    },
+    caseStudy: {
+      overview: [
+        "A Windows desktop app that listens to both sides of a call, transcribes it live and suggests what to say next, using the user's own pitch, notes and reference documents. It is built for sales calls and everyday meetings, with coaching and follow-up drafts after the call.",
+        "Shreyash Tripathi built it end to end: the Python desktop app with native Windows integration, real-time audio and speech recognition with failover, a Node.js gateway that routes answers across five AI providers and a local model, the desk and overlay UI, local history, and an end-to-end test suite that runs on the real desktop."
+      ],
+      howItWorks: [
+        {
+          title: "Two audio sources",
+          text: "WASAPI captures the microphone and the system audio (loopback) separately, with voice-activity detection, so the transcript labels each line as You or Call."
+        },
+        {
+          title: "Live transcription with failover",
+          text: "Speechmatics streams words as people speak, including partial results that are revised as a sentence finishes. If the connection drops mid-call, a local Whisper model takes over from the buffered audio, so nothing said is lost."
+        },
+        {
+          title: "Answers with five fallbacks",
+          text: "A Node.js gateway sends the recent transcript and the user's context to the first configured provider (OpenAI, Anthropic, Gemini, xAI or Perplexity). If it fails, the next one answers with the same context. A bundled local model (llama.cpp) can also answer offline."
+        },
+        {
+          title: "Desk and floating overlay",
+          text: "A frameless dark desk app with native snapping and a sidebar that folds to icons on narrow windows. During a call, a small translucent panel floats on top: drag it, resize it, collapse it to a pill or make it click-through, and it never takes focus away from the app you are typing in."
+        },
+        {
+          title: "Coaching and follow-up",
+          text: "Objection coaching and a discovery checklist for sales calls, plus email and WhatsApp follow-up drafts written from what was actually promised on the call."
+        },
+        {
+          title: "Private by default",
+          text: "Transcripts and answers are stored in SQLite on the user's PC, searchable and reopenable for follow-up questions. API keys are kept in Windows Credential Manager, not in plain files."
+        }
+      ],
+      challenges: [
+        {
+          problem: "A speech service can drop in the middle of a sentence, and a restart would lose what was being said.",
+          solution: "Audio is buffered and replayed safely into the local Whisper model when the stream fails, so the transcript continues without gaps or duplicate lines. A test forces the failover mid-call against a real local Whisper."
+        },
+        {
+          problem: "Any single AI provider can be slow, rate-limited or down at the moment the user needs an answer.",
+          solution: "Five ordered answer slots share one context builder that trims the transcript and notes to fit each model, so a fallback answers with the same information. A Test All button checks every saved key."
+        },
+        {
+          problem: "Desktop window behaviour (frameless windows, snapping, hotkeys, an always-on-top panel that must not steal focus) is easy to break and hard to test by hand.",
+          solution: "Native Win32 handling for hit-testing, snapping and global hotkeys, and an end-to-end suite that drives the real desktop: window chrome, layouts, hotkeys, overlay focus, click-through, collapse and drag, a full session through a local speech-protocol server, history and single-instance behaviour."
+        }
+      ],
+      results: [
+        "About 6,800 lines of Python and 530 lines of Node.js, built in a day.",
+        "Typical first suggested answer in about 1–2 seconds.",
+        "End-to-end tests pass on the real Windows desktop, using temporary settings and throwaway keys so real calls are never touched.",
+        "Packaged as a Windows app that installs for the current user."
+      ]
+    },
+    tagline: "Windows Desktop App: Live Transcription and AI Suggestions During Calls",
+    description: "A Windows desktop assistant that transcribes both sides of a call live and suggests what to say next from your own notes, with speech failover to local Whisper and five AI providers in a fallback chain.",
+    tech: [
+      "Python",
+      "Win32 API",
+      "Speechmatics",
+      "Whisper",
+      "Node.js",
+      "LLM APIs",
+      "SQLite",
+      "llama.cpp"
+    ],
+    highlights: [
+      "Dual-source live transcription with mid-call failover to local Whisper",
+      "Answer gateway across 5 AI providers plus a local model",
+      "Native Windows overlay and desk UI, tested end to end on the real desktop"
+    ],
+    accent: "magenta"
+  },
+  {
     name: "PurrCase",
     slug: "purrcase",
     categories: ["web"],
